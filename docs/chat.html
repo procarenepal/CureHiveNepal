@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat API - MB Nepal API v2</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/prism.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-heartbeat"></i>
+                    <span>MB Nepal API</span>
+                </div>
+                <div class="version">v2.0</div>
+            </div>
+            
+            <div class="sidebar-content">
+                <div class="nav-section">
+                    <h3>Getting Started</h3>
+                    <ul>
+                        <li><a href="index.html"><i class="fas fa-home"></i> Overview</a></li>
+                        <li><a href="authentication.html"><i class="fas fa-key"></i> Authentication</a></li>
+                        <li><a href="quickstart.html"><i class="fas fa-rocket"></i> Quick Start</a></li>
+                    </ul>
+                </div>
+
+                <div class="nav-section">
+                    <h3>Core APIs</h3>
+                    <ul>
+                        <li><a href="products.html"><i class="fas fa-box"></i> Products</a></li>
+                        <li><a href="categories.html"><i class="fas fa-tags"></i> Categories</a></li>
+                        <li><a href="brands.html"><i class="fas fa-copyright"></i> Brands</a></li>
+                        <li><a href="orders.html"><i class="fas fa-shopping-cart"></i> Orders</a></li>
+                        <li><a href="cart.html"><i class="fas fa-shopping-bag"></i> Cart</a></li>
+                    </ul>
+                </div>
+
+                <div class="nav-section">
+                    <h3>User Management</h3>
+                    <ul>
+                        <li><a href="users.html"><i class="fas fa-users"></i> Users</a></li>
+                        <li><a href="vendors.html"><i class="fas fa-store"></i> Vendors</a></li>
+                        <li><a href="auth.html"><i class="fas fa-user-shield"></i> Auth</a></li>
+                    </ul>
+                </div>
+
+                <div class="nav-section">
+                    <h3>Advanced Features</h3>
+                    <ul>
+                        <li><a href="search.html"><i class="fas fa-search"></i> Search</a></li>
+                        <li><a href="chat.html" class="active"><i class="fas fa-comments"></i> Chat</a></li>
+                        <li><a href="notifications.html"><i class="fas fa-bell"></i> Notifications</a></li>
+                        <li><a href="media.html"><i class="fas fa-images"></i> Media</a></li>
+                        <li><a href="settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+                    </ul>
+                </div>
+
+                <div class="nav-section">
+                    <h3>Development</h3>
+                    <ul>
+                        <li><a href="examples.html"><i class="fas fa-code"></i> Code Examples</a></li>
+                        <li><a href="errors.html"><i class="fas fa-exclamation-triangle"></i> Error Codes</a></li>
+                        <li><a href="models.html"><i class="fas fa-database"></i> Data Models</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="content-header">
+                <h1>💬 Chat API</h1>
+                <p class="subtitle">Real-time messaging system for user-admin and vendor-admin communication</p>
+            </header>
+
+            <div class="content-body">
+                <section class="chat-overview">
+                    <h2>Overview</h2>
+                    <p>The Chat API provides a comprehensive messaging system that enables communication between users/vendors and administrators. The system is designed with role-based access control where users and vendors can only chat with admins, not with each other.</p>
+                    
+                    <div class="info-box">
+                        <h3>🔑 Key Features</h3>
+                        <ul>
+                            <li><strong>Role-Based Access:</strong> Users/vendors can only chat with admins</li>
+                            <li><strong>Real-Time Updates:</strong> Polling-based real-time message updates (every 10 seconds)</li>
+                            <li><strong>Message Types:</strong> Support for text, file, and image messages</li>
+                            <li><strong>Read Status:</strong> Track read/unread message status</li>
+                            <li><strong>Auto-Creation:</strong> Chats are automatically created when first message is sent</li>
+                            <li><strong>Admin Dashboard:</strong> Comprehensive admin interface for managing all conversations</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section class="chat-architecture">
+                    <h2>Chat Architecture</h2>
+                    <div class="flow-diagram">
+                        <div class="flow-step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h4>User/Vendor</h4>
+                                <p>Sends message to admin</p>
+                            </div>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h4>Admin</h4>
+                                <p>Receives and responds</p>
+                            </div>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h4>Real-time</h4>
+                                <p>Updates via polling</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="user-endpoints">
+                    <h2>👤 User/Vendor Chat Endpoints</h2>
+                    <p>These endpoints are available to authenticated users and vendors for communicating with administrators.</p>
+                    
+                    <!-- Get User Chat -->
+                    <div class="endpoint-card">
+                        <div class="endpoint-header">
+                            <span class="method get">GET</span>
+                            <code>/chat</code>
+                            <span class="protected">Protected</span>
+                        </div>
+                        <p>Get the current user's chat with admin</p>
+                        
+                        <h4>Features:</h4>
+                        <ul>
+                            <li>Automatically creates chat if none exists</li>
+                            <li>Returns populated participant and sender information</li>
+                            <li>Shows complete message history</li>
+                            <li>Only accessible by users and vendors</li>
+                        </ul>
+
+                        <h4>cURL Examples:</h4>
+                        
+                        <h5>Development (HTTP)</h5>
+                        <pre><code class="language-bash">curl -X GET "http://localhost:5000/api/chat" \
+  -H "Authorization: Bearer USER_TOKEN"</code></pre>
+                        
+                        <h5>Production (HTTPS)</h5>
+                        <pre><code class="language-bash">curl -X GET "https://curehivenepal.com/api/chat" \
+  -H "Authorization: Bearer USER_TOKEN"</code></pre>
+
+                        <h4>Postman Setup:</h4>
+                        <div class="postman-guide">
+                            <ul>
+                                <li><strong>Method:</strong> GET</li>
+                                <li><strong>URL:</strong> <code>{{baseUrl}}/chat</code></li>
+                                <li><strong>Authorization:</strong> Bearer Token → <code>{{authToken}}</code></li>
+                                <li><strong>No body required</strong></li>
+                            </ul>
+                        </div>
+
+                        <h4>Response:</h4>
+                        <pre><code class="language-json">{
+  "success": true,
+  "data": {
+    "_id": "64a1b2c3d4e5f6789012345",
+    "participants": [
+      {
+        "_id": "64a1b2c3d4e5f6789012346",
+        "name": "John Doe",
+        "email": "john@example.com",
+        "role": "user"
+      },
+      {
+        "_id": "64a1b2c3d4e5f6789012347",
+        "name": "Admin User",
+        "email": "admin@example.com",
+        "role": "admin"
+      }
+    ],
+    "messages": [
+      {
+        "_id": "64a1b2c3d4e5f6789012348",
+        "sender": {
+          "_id": "64a1b2c3d4e5f6789012346",
+          "name": "John Doe",
+          "email": "john@example.com",
+          "role": "user"
+        },
+        "content": "Hello, I need help with my order",
+        "messageType": "text",
+        "fileUrl": null,
+        "isRead": true,
+        "createdAt": "2024-12-20T10:30:00.000Z"
+      }
+    ],
+    "lastMessage": "2024-12-20T10:30:00.000Z",
+    "isActive": true,
+    "chatType": "user-admin",
+    "createdAt": "2024-12-20T10:30:00.000Z",
+    "updatedAt": "2024-12-20T10:30:00.000Z"
+  },
+  "message": "Chat retrieved successfully"
+}</code></pre>
+                    </div>
+
+                    <!-- Send Message -->
+                    <div class="endpoint-card">
+                        <div class="endpoint-header">
+                            <span class="method post">POST</span>
+                            <code>/chat/message</code>
+                            <span class="protected">Protected</span>
+                        </div>
+                        <p>Send a message to admin</p>
+                        
+                        <h4>Request Body:</h4>
+                        <pre><code class="language-json">{
+  "content": "Hello, I need help with my order",
+  "messageType": "text",
+  "fileUrl": null
+}</code></pre>
+
+                        <h4>cURL Examples:</h4>
+                        
+                        <h5>Development (HTTP)</h5>
+                        <pre><code class="language-bash">curl -X POST "http://localhost:5000/api/chat/message" \
+  -H "Authorization: Bearer USER_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "content": "Hello, I need help with my order",
+    "messageType": "text"
+  }'</code></pre>
+                        
+                        <h5>Production (HTTPS)</h5>
+                        <pre><code class="language-bash">curl -X POST "https://curehivenepal.com/api/chat/message" \
+  -H "Authorization: Bearer USER_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "content": "Hello, I need help with my order",
+    "messageType": "text"
+  }'</code></pre>
+
+                        <h4>Postman Setup:</h4>
+                        <div class="postman-guide">
+                            <ul>
+                                <li><strong>Method:</strong> POST</li>
+                                <li><strong>URL:</strong> <code>{{baseUrl}}/chat/message</code></li>
+                                <li><strong>Authorization:</strong> Bearer Token → <code>{{authToken}}</code></li>
+                                <li><strong>Headers:</strong> <code>Content-Type: application/json</code></li>
+                                <li><strong>Body:</strong> Raw JSON with message content</li>
+                            </ul>
+                        </div>
+
+                        <h4>Response:</h4>
+                        <pre><code class="language-json">{
+  "success": true,
+  "data": {
+    // Updated chat with new message
+  },
+  "message": "Message sent successfully"
+}</code></pre>
+
+                        <h4>Error Responses:</h4>
+                        <pre><code class="language-json">// Empty message content
+{
+  "success": false,
+  "error": "Message content is required"
+}
+
+// Admin trying to use user endpoint
+{
+  "success": false,
+  "error": "Admins cannot send messages from user endpoint"
+}</code></pre>
+                    </div>
+
+                    <!-- Mark as Read -->
+                    <div class="endpoint-card">
+                        <div class="endpoint-header">
+                            <span class="method put">PUT</span>
+                            <code>/chat/:chatId/read</code>
+                            <span class="protected">Protected</span>
+                        </div>
+                        <p>Mark messages as read in a specific chat</p>
+                        
+                        <h4>cURL Examples:</h4>
+                        
+                        <h5>Development (HTTP)</h5>
+                        <pre><code class="language-bash">curl -X PUT "http://localhost:5000/api/chat/64a1b2c3d4e5f6789012345/read" \
+  -H "Authorization: Bearer USER_TOKEN"</code></pre>
+                        
+                        <h5>Production (HTTPS)</h5>
+                        <pre><code class="language-bash">curl -X PUT "https://curehivenepal.com/api/chat/64a1b2c3d4e5f6789012345/read" \
+  -H "Authorization: Bearer USER_TOKEN"</code></pre>
+
+                        <h4>Response:</h4>
+                        <pre><code class="language-json">{
+  "success": true,
+  "data": {
+    // Updated chat with messages marked as read
+  },
+  "message": "Messages marked as read"
+}</code></pre>
+                    </div>
+
+                    <!-- Get Unread Count -->
+                    <div class="endpoint-card">
+                        <div class="endpoint-header">
+                            <span class="method get">GET</span>
+                            <code>/chat/unread</code>
+                            <span class="protected">Protected</span>
+                        </div>
+                        <p>Get the total number of unread messages for the current user</p>
+                        
+                        <h4>cURL Examples:</h4>
+                        
+                        <h5>Development (HTTP)</h5>
+                        <pre><code class="language-bash">curl -X GET "http://localhost:5000/api/chat/unread" \
+  -H "Authorization: Bearer USER_TOKEN"</code></pre>
+                        
+                        <h5>Production (HTTPS)</h5>
+                        <pre><code class="language-bash">curl -X GET "https://curehivenepal.com/api/chat/unread" \
+  -H "Authorization: Bearer USER_TOKEN"</code></pre>
+
+                        <h4>Response:</h4>
+                        <pre><code class="language-json">{
+  "success": true,
+  "data": {
+    "unreadCount": 3
+  },
+  "message": "Unread count retrieved"
+}</code></pre>
+                    </div>
+                </section>
+
+                <section class="admin-endpoints">
+                    <h2>🔒 Admin Chat Endpoints</h2>
+                    <p>These endpoints are available to administrators for managing all chat conversations with users and vendors.</p>
+                    
+                    <!-- Get Admin Chats -->
+                    <div class="endpoint-card">
+                        <div class="endpoint-header">
+                            <span class="method get">GET</span>
+                            <code>/chat/admin</code>
+                            <span class="admin">Admin Only</span>
+                        </div>
+                        <p>Get all chats for the admin, sorted by last message</p>
+                        
+                        <h4>Features:</h4>
+                        <ul>
+                            <li>Returns all conversations with users and vendors</li>
+                            <li>Sorted by most recent message first</li>
+                            <li>Shows participant information and roles</li>
+                            <li>Includes unread message indicators</li>
+                        </ul>
+
+                        <h4>cURL Examples:</h4>
+                        
+                        <h5>Development (HTTP)</h5>
+                        <pre><code class="language-bash">curl -X GET "http://localhost:5000/api/chat/admin" \
+  -H "Authorization: Bearer ADMIN_TOKEN"</code></pre>
+                        
+                        <h5>Production (HTTPS)</h5>
+                        <pre><code class="language-bash">curl -X GET "https://curehivenepal.com/api/chat/admin" \
+  -H "Authorization: Bearer ADMIN_TOKEN"</code></pre>
+
+                        <h4>Postman Setup:</h4>
+                        <div class="postman-guide">
+                            <ul>
+                                <li><strong>Method:</strong> GET</li>
+                                <li><strong>URL:</strong> <code>{{baseUrl}}/chat/admin</code></li>
+                                <li><strong>Authorization:</strong> Bearer Token → <code>{{adminToken}}</code></li>
+                                <li><strong>Admin access required</strong></li>
+                            </ul>
+                        </div>
+
+                        <h4>Response:</h4>
+                        <pre><code class="language-json">{
+  "success": true,
+  "data": [
+    {
+      "_id": "64a1b2c3d4e5f6789012345",
+      "participants": [
+        {
+          "_id": "64a1b2c3d4e5f6789012346",
+          "name": "John Doe",
+          "email": "john@example.com",
+          "role": "user"
+        },
+        {
+          "_id": "64a1b2c3d4e5f6789012347",
+          "name": "Admin User",
+          "email": "admin@example.com",
+          "role": "admin"
+        }
+      ],
+      "messages": [...],
+      "lastMessage": "2024-12-20T10:30:00.000Z",
+      "chatType": "user-admin",
+      "isActive": true
+    }
+  ],
+  "message": "Admin chats retrieved successfully"
+}</code></pre>
+                    </div>
+
+                    <!-- Get Admin Chat -->
+                    <div class="endpoint-card">
+                        <div class="endpoint-header">
+                            <span class="method get">GET</span>
+                            <code>/chat/admin/:chatId</code>
+                            <span class="admin">Admin Only</span>
+                        </div>
+                        <p>Get a specific chat conversation for admin</p>
+                        
+                        <h4>cURL Examples:</h4>
+                        
+                        <h5>Development (HTTP)</h5>
+                        <pre><code class="language-bash">curl -X GET "http://localhost:5000/api/chat/admin/64a1b2c3d4e5f6789012345" \
+  -H "Authorization: Bearer ADMIN_TOKEN"</code></pre>
+                        
+                        <h5>Production (HTTPS)</h5>
+                        <pre><code class="language-bash">curl -X GET "https://curehivenepal.com/api/chat/admin/64a1b2c3d4e5f6789012345" \
+  -H "Authorization: Bearer ADMIN_TOKEN"</code></pre>
+
+                        <h4>Postman Setup:</h4>
+                        <div class="postman-guide">
+                            <ul>
+                                <li><strong>Method:</strong> GET</li>
+                                <li><strong>URL:</strong> <code>{{baseUrl}}/chat/admin/{{chatId}}</code></li>
+                                <li><strong>Authorization:</strong> Bearer Token → <code>{{adminToken}}</code></li>
+                                <li><strong>Path Variable:</strong> <code>chatId</code> - The chat's unique ID</li>
+                            </ul>
+                        </div>
+
+                        <h4>Response:</h4>
+                        <pre><code class="language-json">{
+  "success": true,
+  "data": {
+    "_id": "64a1b2c3d4e5f6789012345",
+    "participants": [...],
+    "messages": [...],
+    "lastMessage": "2024-12-20T10:30:00.000Z",
+    "chatType": "user-admin",
+    "isActive": true
+  },
+  "message": "Chat retrieved successfully"
+}</code></pre>
+
+                        <h4>Error Response:</h4>
+                        <pre><code class="language-json">{
+  "success": false,
+  "error": "Chat not found"
+}</code></pre>
+                    </div>
+
+                    <!-- Admin Send Message -->
+                    <div class="endpoint-card">
+                        <div class="endpoint-header">
+                            <span class="method post">POST</span>
+                            <code>/chat/admin/:chatId/message</code>
+                            <span class="admin">Admin Only</span>
+                        </div>
+                        <p>Admin sends a message to a specific chat</p>
+                        
+                        <h4>Request Body:</h4>
+                        <pre><code class="language-json">{
+  "content": "Thank you for contacting us. How can I help you?",
+  "messageType": "text",
+  "fileUrl": null
+}</code></pre>
+
+                        <h4>cURL Examples:</h4>
+                        
+                        <h5>Development (HTTP)</h5>
+                        <pre><code class="language-bash">curl -X POST "http://localhost:5000/api/chat/admin/64a1b2c3d4e5f6789012345/message" \
+  -H "Authorization: Bearer ADMIN_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "content": "Thank you for contacting us. How can I help you?",
+    "messageType": "text"
+  }'</code></pre>
+                        
+                        <h5>Production (HTTPS)</h5>
+                        <pre><code class="language-bash">curl -X POST "https://curehivenepal.com/api/chat/admin/64a1b2c3d4e5f6789012345/message" \
+  -H "Authorization: Bearer ADMIN_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "content": "Thank you for contacting us. How can I help you?",
+    "messageType": "text"
+  }'</code></pre>
+
+                        <h4>Postman Setup:</h4>
+                        <div class="postman-guide">
+                            <ul>
+                                <li><strong>Method:</strong> POST</li>
+                                <li><strong>URL:</strong> <code>{{baseUrl}}/chat/admin/{{chatId}}/message</code></li>
+                                <li><strong>Authorization:</strong> Bearer Token → <code>{{adminToken}}</code></li>
+                                <li><strong>Headers:</strong> <code>Content-Type: application/json</code></li>
+                                <li><strong>Body:</strong> Raw JSON with message content</li>
+                            </ul>
+                        </div>
+
+                        <h4>Response:</h4>
+                        <pre><code class="language-json">{
+  "success": true,
+  "data": {
+    // Updated chat with new admin message
+  },
+  "message": "Message sent successfully"
+}</code></pre>
+                    </div>
+                </section>
+
+                <section class="chat-data-model">
+                    <h2>📊 Chat Data Model</h2>
+                    
+                    <div class="example-card">
+                        <h3>Chat Schema</h3>
+                        <pre><code class="language-json">{
+  "_id": "ObjectId",
+  "participants": ["ObjectId"], // Array of user IDs
+  "messages": [
+    {
+      "_id": "ObjectId",
+      "sender": "ObjectId", // Reference to User
+      "content": "String",
+      "messageType": "String", // 'text', 'file', 'image'
+      "fileUrl": "String", // Optional
+      "isRead": "Boolean",
+      "createdAt": "Date"
+    }
+  ],
+  "lastMessage": "Date",
+  "isActive": "Boolean",
+  "chatType": "String", // 'user-admin', 'vendor-admin'
+  "createdAt": "Date",
+  "updatedAt": "Date"
+}</code></pre>
+                    </div>
+
+                    <div class="example-card">
+                        <h3>Message Types</h3>
+                        <ul>
+                            <li><strong>text:</strong> Regular text messages</li>
+                            <li><strong>file:</strong> File attachments (with fileUrl)</li>
+                            <li><strong>image:</strong> Image messages (with fileUrl)</li>
+                        </ul>
+                    </div>
+
+                    <div class="example-card">
+                        <h3>Chat Types</h3>
+                        <ul>
+                            <li><strong>user-admin:</strong> Chat between a user and admin</li>
+                            <li><strong>vendor-admin:</strong> Chat between a vendor and admin</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section class="code-examples">
+                    <h2>Code Examples</h2>
+                    
+                    <div class="example-card">
+                        <h3>JavaScript - User Chat Service</h3>
+                        <pre><code class="language-javascript">// Get user's chat with admin
+const getUserChat = async () => {
+  const token = localStorage.getItem('authToken');
+  
+  const response = await fetch('http://localhost:5000/api/chat', {
+    headers: {
+      'Authorization': `Bearer ${token}`
+    }
+  });
+  
+  return response.json();
+};
+
+// Send message to admin
+const sendMessage = async (content, messageType = 'text', fileUrl = null) => {
+  const token = localStorage.getItem('authToken');
+  
+  const response = await fetch('http://localhost:5000/api/chat/message', {
+    method: 'POST',
+    headers: {
+      'Authorization': `Bearer ${token}`,
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({ content, messageType, fileUrl })
+  });
+  
+  return response.json();
+};
+
+// Get unread count
+const getUnreadCount = async () => {
+  const token = localStorage.getItem('authToken');
+  
+  const response = await fetch('http://localhost:5000/api/chat/unread', {
+    headers: {
+      'Authorization': `Bearer ${token}`
+    }
+  });
+  
+  return response.json();
+};
+
+// Usage
+const chat = await getUserChat();
+const message = await sendMessage('Hello, I need help!');
+const unread = await getUnreadCount();</code></pre>
+                    </div>
+
+                    <div class="example-card">
+                        <h3>JavaScript - Admin Chat Service</h3>
+                        <pre><code class="language-javascript">// Get all admin chats
+const getAdminChats = async () => {
+  const token = localStorage.getItem('adminToken');
+  
+  const response = await fetch('http://localhost:5000/api/chat/admin', {
+    headers: {
+      'Authorization': `Bearer ${token}`
+    }
+  });
+  
+  return response.json();
+};
+
+// Get specific admin chat
+const getAdminChat = async (chatId) => {
+  const token = localStorage.getItem('adminToken');
+  
+  const response = await fetch(`http://localhost:5000/api/chat/admin/${chatId}`, {
+    headers: {
+      'Authorization': `Bearer ${token}`
+    }
+  });
+  
+  return response.json();
+};
+
+// Admin sends message
+const adminSendMessage = async (chatId, content, messageType = 'text', fileUrl = null) => {
+  const token = localStorage.getItem('adminToken');
+  
+  const response = await fetch(`http://localhost:5000/api/chat/admin/${chatId}/message`, {
+    method: 'POST',
+    headers: {
+      'Authorization': `Bearer ${token}`,
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({ content, messageType, fileUrl })
+  });
+  
+  return response.json();
+};
+
+// Usage
+const chats = await getAdminChats();
+const chat = await getAdminChat('64a1b2c3d4e5f6789012345');
+const response = await adminSendMessage('64a1b2c3d4e5f6789012345', 'How can I help you?');</code></pre>
+                    </div>
+
+                    <div class="example-card">
+                        <h3>React Hook - Chat Management</h3>
+                        <pre><code class="language-javascript">import { useState, useEffect } from 'react';
+
+const useChat = () => {
+  const [chat, setChat] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [unreadCount, setUnreadCount] = useState(0);
+
+  const fetchChat = async () => {
+    try {
+      setLoading(true);
+      const token = localStorage.getItem('authToken');
+      
+      const response = await fetch('/api/chat', {
+        headers: {
+          'Authorization': `Bearer ${token}`
+        }
+      });
+      
+      const data = await response.json();
+      
+      if (data.success) {
+        setChat(data.data);
+        setError(null);
+      } else {
+        setError(data.error);
+      }
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const sendMessage = async (content, messageType = 'text', fileUrl = null) => {
+    try {
+      const token = localStorage.getItem('authToken');
+      
+      const response = await fetch('/api/chat/message', {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${token}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ content, messageType, fileUrl })
+      });
+      
+      const data = await response.json();
+      
+      if (data.success) {
+        setChat(data.data);
+        return data.data;
+      } else {
+        throw new Error(data.error);
+      }
+    } catch (err) {
+      setError(err.message);
+      throw err;
+    }
+  };
+
+  const fetchUnreadCount = async () => {
+    try {
+      const token = localStorage.getItem('authToken');
+      
+      const response = await fetch('/api/chat/unread', {
+        headers: {
+          'Authorization': `Bearer ${token}`
+        }
+      });
+      
+      const data = await response.json();
+      
+      if (data.success) {
+        setUnreadCount(data.data.unreadCount);
+      }
+    } catch (err) {
+      console.error('Failed to fetch unread count:', err);
+    }
+  };
+
+  useEffect(() => {
+    fetchChat();
+    fetchUnreadCount();
+    
+    // Poll for updates every 10 seconds
+    const interval = setInterval(() => {
+      fetchChat();
+      fetchUnreadCount();
+    }, 10000);
+    
+    return () => clearInterval(interval);
+  }, []);
+
+  return {
+    chat,
+    loading,
+    error,
+    unreadCount,
+    sendMessage,
+    refreshChat: fetchChat
+  };
+};
+
+// Usage in component
+const ChatComponent = () => {
+  const { chat, loading, error, unreadCount, sendMessage } = useChat();
+
+  if (loading) return <div>Loading chat...</div>;
+  if (error) return <div>Error: {error}</div>;
+
+  return (
+    <div className="chat-container">
+      <div className="chat-header">
+        <h3>Chat with Admin</h3>
+        {unreadCount > 0 && (
+          <span className="unread-badge">{unreadCount}</span>
+        )}
+      </div>
+      
+      <div className="messages">
+        {chat?.messages.map(message => (
+          <div key={message._id} className={`message ${message.sender.role}`}>
+            <strong>{message.sender.name}:</strong>
+            <p>{message.content}</p>
+            <small>{new Date(message.createdAt).toLocaleString()}</small>
+          </div>
+        ))}
+      </div>
+      
+      <div className="message-input">
+        <input 
+          type="text" 
+          placeholder="Type your message..."
+          onKeyPress={(e) => {
+            if (e.key === 'Enter') {
+              sendMessage(e.target.value);
+              e.target.value = '';
+            }
+          }}
+        />
+      </div>
+    </div>
+  );
+};</code></pre>
+                    </div>
+                </section>
+
+                <section class="best-practices">
+                    <h2>📋 Best Practices</h2>
+                    
+                    <div class="best-practices">
+                        <div class="practice-card">
+                            <h3>🔄 Real-Time Updates</h3>
+                            <ul>
+                                <li>Use polling every 10 seconds for real-time updates</li>
+                                <li>Implement WebSocket for better real-time experience</li>
+                                <li>Show typing indicators for better UX</li>
+                                <li>Auto-scroll to latest messages</li>
+                                <li>Handle connection errors gracefully</li>
+                            </ul>
+                        </div>
+
+                        <div class="practice-card">
+                            <h3>🔐 Security</h3>
+                            <ul>
+                                <li>Always validate user roles before chat operations</li>
+                                <li>Sanitize message content to prevent XSS</li>
+                                <li>Implement rate limiting for message sending</li>
+                                <li>Validate file uploads for security</li>
+                                <li>Log suspicious chat activities</li>
+                            </ul>
+                        </div>
+
+                        <div class="practice-card">
+                            <h3>⚡ Performance</h3>
+                            <ul>
+                                <li>Implement message pagination for large chats</li>
+                                <li>Use virtual scrolling for long message lists</li>
+                                <li>Cache chat data locally when possible</li>
+                                <li>Optimize image/file loading</li>
+                                <li>Debounce message sending to prevent spam</li>
+                            </ul>
+                        </div>
+
+                        <div class="practice-card">
+                            <h3>🎯 User Experience</h3>
+                            <ul>
+                                <li>Show unread message indicators</li>
+                                <li>Implement message status (sent, delivered, read)</li>
+                                <li>Provide clear error messages</li>
+                                <li>Support keyboard shortcuts (Enter to send)</li>
+                                <li>Handle offline/online states</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="next-steps">
+                    <h2>Next Steps</h2>
+                    <div class="steps-grid">
+                        <a href="authentication.html" class="step-card">
+                            <i class="fas fa-key"></i>
+                            <h3>Authentication</h3>
+                            <p>Learn about user authentication</p>
+                        </a>
+                        <a href="notifications.html" class="step-card">
+                            <i class="fas fa-bell"></i>
+                            <h3>Notifications</h3>
+                            <p>Set up chat notifications</p>
+                        </a>
+                        <a href="media.html" class="step-card">
+                            <i class="fas fa-images"></i>
+                            <h3>Media API</h3>
+                            <p>Handle file uploads in chat</p>
+                        </a>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/prism.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
